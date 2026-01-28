@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Monitor RS</title>
+<style>
+body{font-family:Arial;background:#eafaf1}
+.card{max-width:700px;margin:20px auto;background:#fff;padding:20px;border-radius:12px}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>📺 Monitor Rumah Sakit</h2>
+<div id="data"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+import { getFirestore, collection, onSnapshot }
+from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey: "AIzaSyCLc7nnPwr-GjGoJqhw-DbYEtfw68X9eso",
+  authDomain: "rssimulator-rjwl.firebaseapp.com",
+  projectId: "rssimulator-rjwl"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+const data=document.getElementById("data");
+
+onSnapshot(collection(db,"pasien"),snap=>{
+  data.innerHTML="";
+  snap.forEach(d=>{
+    const p=d.data();
+    data.innerHTML+=`
+      <p>
+      <b>${p.nama}</b> | ${p.status} | Poli: ${p.poli||"-"}
+      </p>`;
+  });
+});
+</script>
+</body>
+</html>
